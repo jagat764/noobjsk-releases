@@ -58,7 +58,7 @@ jobs:
         run: npm run typecheck
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
@@ -76,6 +76,7 @@ jobs:
           fi
           echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "Detected Android SDK: $ANDROID_HOME"
 
           SDKM=""
           for c in "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
@@ -85,6 +86,7 @@ jobs:
           done
 
           if [ -n "$SDKM" ]; then
+            echo "Using sdkmanager: $SDKM"
             yes | "$SDKM" --licenses > /dev/null 2>&1 || true
             # Best effort: the exact versions Expo/RN request. If a package is
             # unavailable, AGP downloads it during the build instead.
@@ -95,11 +97,8 @@ jobs:
               "ndk;27.1.12297006" \
               "cmake;3.22.1" || true
           else
-            echo "sdkmanager not found; relying on preinstalled SDK packages" >&2
+            echo "sdkmanager not found; relying on the preinstalled SDK packages" >&2
           fi
-
-          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
-          echo "Using Android SDK at $ANDROID_HOME"
 
       - name: Restore Gradle cache
         uses: actions/cache@v4
@@ -112,7 +111,10 @@ jobs:
             gradle-${{ runner.os }}-
 
       - name: Generate native android project
-        run: npx expo prebuild --platform android --no-install
+        run: |
+          npx expo prebuild --platform android --no-install
+          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+          echo "Generated android project with sdk.dir=$ANDROID_HOME"
 
       - name: Build release APK
         working-directory: android
