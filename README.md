@@ -24,7 +24,21 @@ BUILD_GUIDE.md      Full build & install guide
 .env.example        Example env file (copy to .env only if you add a backend)
 ```
 
-### Build your own APK (free, no Android Studio needed)
+### Build the APK with GitHub Actions (no local setup at all)
+
+This repo builds the APK in the cloud with GitHub Actions — nothing to install on your
+machine, no Android Studio, no Expo account.
+
+- Open the [**Actions** tab](https://github.com/jagat764/noobjsk-releases/actions/workflows/build-apk.yml)
+  and click **Run workflow** → **Run workflow** on `main`.
+- Wait for the **Build Android APK** run to finish (about 10–20 minutes).
+- Open the run and download the **`NoobJSK-v1.0.0-release.apk`** artifact from the
+  **Artifacts** section at the bottom.
+
+Tagging a version (`git tag v1.0.0 && git push origin v1.0.0`) also attaches the APK to a
+GitHub **Release**, which is the permanent download link.
+
+### Build your own APK locally (Expo cloud)
 
 You need Node.js 20+ and a free Expo account. See [`BUILD_GUIDE.md`](./BUILD_GUIDE.md) for
 the full guide. In short:
@@ -38,6 +52,9 @@ eas build --platform android --profile preview
 ```
 
 The build runs in Expo's cloud; when it finishes you get a link to download the `.apk`.
+
+To build locally instead of in the cloud, see **Local build with GitHub Actions-equivalent
+steps** in [`BUILD_GUIDE.md`](./BUILD_GUIDE.md).
 
 ### Try it without building
 

@@ -3,15 +3,47 @@
 This folder is the complete source code of **NoobJSK**, a tabbed browser for Android and
 iOS (Expo / React Native, package id `com.noobjsk.browser`).
 
-It was **not** built into an installable file here: an Android or iOS app has to be built
-and signed by a build service, and that build is yours, under your own free account.
-
-You need a computer (Windows, macOS or Linux) with **Node.js 20 or newer**
-(https://nodejs.org) for the steps below. No Android Studio, Java or Mac is needed.
+A prebuilt APK is already in this repository ([`NoobJSK-v1.0.0-release.apk`](./NoobJSK-v1.0.0-release.apk)).
+To build a **fresh** one from source, use the GitHub Actions workflow — it needs nothing
+installed on your computer.
 
 ---
 
-## Android: get an installable APK (free)
+## Easiest: build the APK with GitHub Actions
+
+Nothing to install: no Node, no Android Studio, no Java, no Expo account. The build runs on
+GitHub's servers.
+
+1. Open https://github.com/jagat764/noobjsk-releases/actions/workflows/build-apk.yml
+2. Click **Run workflow**, keep branch `main`, click the green **Run workflow** button.
+3. Wait for the **Build Android APK** run to go green (about 10–20 minutes).
+4. Open the run page and download **`NoobJSK-v1.0.0-release.apk`** from the **Artifacts**
+   box at the bottom. Install it as described below.
+
+The workflow also runs automatically on every pull request and on every push to `main`,
+so you always get an APK to test from a PR run.
+
+**A permanent download link:** tag the release and push the tag — the workflow attaches
+the APK to a GitHub Release.
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+Then find it under **Releases** on the repository page.
+
+### Installing it on your phone
+
+Copy the `.apk` to your phone (USB, Google Drive, or download it straight on the phone),
+open it with your file manager and tap **Install**. Allow "install unknown apps" for the
+app you used, if Android asks. See also [Installing over an older build](#installing-over-an-older-build).
+
+---
+
+## Android: build it yourself in Expo's cloud (free)
+
+If you would rather build it under your own Expo account:
 
 1. Create a free account at https://expo.dev/signup.
 2. Unzip this folder, open a terminal inside it, and run:
@@ -35,7 +67,27 @@ You need a computer (Windows, macOS or Linux) with **Node.js 20 or newer**
 The free plan includes a limited number of builds per month (about 15 Android builds —
 see https://expo.dev/pricing).
 
-### Installing over an older build
+## Android: build it on your own machine (no Expo account)
+
+Same steps GitHub Actions runs. Needs Node.js 20+, JDK 17 and the Android SDK
+(`ANDROID_HOME`), about 8 GB of free disk.
+
+```bash
+npm install
+npm run typecheck
+npx expo prebuild --platform android
+cd android
+./gradlew :app:assembleRelease
+# APK: android/app/build/outputs/apk/release/app-release.apk
+```
+
+The release build is signed with the Expo-generated **debug** key that ships in
+`android/app/debug.keystore`, so it installs on any device but cannot be uploaded to the
+Play Store. For a store upload, add your own keystore to `android/app/build.gradle`.
+
+---
+
+## Installing over an older build
 
 If you have an **older NoobJSK APK signed with a different key**, Android refuses to
 install over it (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`) because the signing certificate
