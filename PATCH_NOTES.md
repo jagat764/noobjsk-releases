@@ -119,11 +119,26 @@ including captures and settings, will be cleared).
 4. Browse a logged-in site with capture enabled: pages must load normally
    (no logout / broken assets caused by response substitution).
 
+## GitHub Actions build (verified)
+
+`.github/workflows/build-noobjsk-fixed.yml` rebuilds, zipaligns, and signs the
+APK on `ubuntu-latest` (Java 17 + Android SDK 36 + apktool 2.11.1) and uploads
+it as the `NoobJSK-v7.3.3-fixed` artifact. The first successful run was
+https://github.com/jagat764/noobjsk-releases/actions/runs/52914000395 —
+download the artifact zip from that run page, unzip it, and install
+`NoobJSK-v7.3.3-fixed.apk`. It is signed with a **CI debug key** (no
+`KEYSTORE_*` repository secrets configured), so uninstall the old app first
+unless you add your release keystore as repository secrets
+(`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`).
+Pushing a `v*` tag additionally attaches the APK to a GitHub Release.
+
 ## Caveats
 
-- This environment has no Java/apktool/Android SDK, so the smali changes were
-  validated structurally (method/label/register checks) and `assets/njcap.js`
-  passed `node --check`, but **no APK was assembled or run here**.
+- The smali changes were validated structurally (method/label/register checks)
+  in this environment (which has no Java/apktool/Android SDK), `assets/njcap.js`
+  passed `node --check`, and the GitHub Actions build above now assembles,
+  aligns, signs, and verifies the APK — but it has **not yet been run on a
+  device**, so complete the verification checklist below after installing.
 - The base APK is a modified Via 7.3.3 build (arm64 R8 obfuscated); class names
   such as `e8/y0`, `w9/k`, `c8/s6` come from that build's R8 mapping and are
   specific to this version.
