@@ -201,6 +201,23 @@
       if (b0 && b0.beat) b0.beat('njcap v' + V + ' already present; re-reported');
       if (b0 && b0.reinst) b0.reinst(window.__njcapReinject || 1);
     } catch (e) {}
+    try {
+      if (document.readyState !== 'loading' && document.documentElement) {
+        var snapH = document.documentElement.outerHTML;
+        var snapHref = location.href;
+        if (snapH && snapH.length
+          && (snapHref.indexOf('http://') === 0 || snapHref.indexOf('https://') === 0)) {
+          var snapKey2 = snapHref + '|' + snapH.length;
+          if (window.__njcapSnapKey !== snapKey2) {
+            window.__njcapSnapKey = snapKey2;
+            var b1 = B();
+            if (b1 && b1.doc) {
+              b1.doc(snapHref, snapH.length > 1048576 ? snapH.substring(0, 1048576) : snapH);
+            }
+          }
+        }
+      }
+    } catch (e) {}
     return;
   }
   window.__njcap7 = 1;

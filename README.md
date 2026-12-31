@@ -69,6 +69,8 @@ installed app, uninstall the old app first before installing this build
 - DOM snapshots are retried after load and also sent on `pageshow`,
   `readystatechange`, and `beforeunload` for http/https documents (up to
   1 MiB), so main-frame HTML is captured more reliably across redirects.
+  Main-frame GET/HEAD navigations no longer report a missing request body,
+  and DOM-snapshot responses are labelled `(DOM snapshot)`.
 - Parked XHR/fetch/form request bodies are retained correctly (pending-map
   pruning condition fixed), bodies are not attached to an already-captured
   row for repeated requests, and multipart form bodies are serialized as
