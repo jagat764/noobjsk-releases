@@ -10,7 +10,7 @@ on:
       - 'apktool_smali_resources.zip'
       - 'jadx_sources.zip'
       - 'apply_fixes.py'
-      - '.github/workflows/build-apk.yml'
+      - '.github/workflows/build-noobjsk-fixed.yml'
 
 permissions:
   contents: write
@@ -62,7 +62,8 @@ jobs:
         run: java -jar apktool.jar b build -o unsigned.apk
 
       - name: Zipalign
-        run: "$ANDROID_HOME/build-tools/36.0.0/zipalign" -v -p -f 4 unsigned.apk aligned.apk
+        run: |
+          "$ANDROID_HOME/build-tools/36.0.0/zipalign" -v -p -f 4 unsigned.apk aligned.apk
 
       - name: Prepare signing key
         env:
