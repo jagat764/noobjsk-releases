@@ -76,6 +76,9 @@ installed app, uninstall the old app first before installing this build
 - Display labels clarified: bodiless GET/HEAD requests show `[no request body]`,
   DOM-snapshot responses show `(DOM snapshot)`, and HEAD/204/304 responses
   show `[empty body]` instead of "not captured".
+- The capture script is also registered with `addDocumentStartJavaScript`
+  (API 26+) so its XHR/fetch/form wrappers are installed before page scripts
+  run, instead of only being injected after page load.
 - Assembler fixes applied: `filled-new-array/range` and `invoke-direct/range`
   are used where more than 5 registers are required.
 
