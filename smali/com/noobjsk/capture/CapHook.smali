@@ -2704,29 +2704,6 @@
     iput-object v1, v0, Lcom/noobjsk/capture/CapStore$Entry;->rtype:Ljava/lang/String;
 
     .line 656
-    const-string v3, "HEAD"
-
-    invoke-virtual {v3, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_mf_state_head
-
-    const/4 v8, 0x1
-
-    goto :goto_mf_state
-
-    :cond_mf_state_head
-    invoke-virtual {v6, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_mf_state_done
-
-    const/4 v8, 0x1
-
-    :cond_mf_state_done
-    :goto_mf_state
     iput v8, v0, Lcom/noobjsk/capture/CapStore$Entry;->reqBodyState:I
 
     .line 657
