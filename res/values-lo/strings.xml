@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="e9">%1$s ກຳລັງມີບັນຫາກັບບໍລິການ Google Play. ກະລຸນາລອງໃໝ່ອີກຄັ້ງ.</string>
+    <string name="el">ສຳເນົາລິ້ງໃສ່ຄລິບບອດແລ້ວ</string>
+    <string name="iq">ສຳເນົາລິ້ງ</string>
+    <string name="ir">ເປີດໃນໂປຣແກຣມທ່ອງເວັບ</string>
+    <string name="is">ແບ່ງປັນລິ້ງ</string>
+    <string name="up">999+</string>
+</resources>

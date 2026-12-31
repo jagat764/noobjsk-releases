@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="e9">%1$s té problemes amb Serveis de Google Play. Torna-ho a provar.</string>
+    <string name="el">"S'ha copiat l'enllaç al porta-retalls"</string>
+    <string name="iq">"Copia l'enllaç"</string>
+    <string name="ir">Obre al navegador</string>
+    <string name="is">"Comparteix l'enllaç"</string>
+    <string name="up">999+</string>
+</resources>

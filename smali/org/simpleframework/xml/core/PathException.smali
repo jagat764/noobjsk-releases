@@ -1,0 +1,17 @@
+.class public Lorg/simpleframework/xml/core/PathException;
+.super Lorg/simpleframework/xml/core/PersistenceException;
+.source "r8-map-id-72e9e9c5589f18e1ed13a69d3e7c73b2e3d9ffd57fb58e63d1f1ce592633c5db"
+
+
+# direct methods
+.method public varargs constructor <init>(Ljava/lang/String;[Ljava/lang/Object;)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0, p1, p2}, Lorg/simpleframework/xml/core/PersistenceException;-><init>(Ljava/lang/String;[Ljava/lang/Object;)V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method

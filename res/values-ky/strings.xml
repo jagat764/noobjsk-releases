@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="e9">%1$s колдонмосунун Google Play кызматтары менен иштөөдө көйгөй чыкты. Кайталап көрүңүз.</string>
+    <string name="el">Шилтеме буферге көчүрүлдү</string>
+    <string name="iq">Шилтемени көчүрүү</string>
+    <string name="ir">Серепчиден ачуу</string>
+    <string name="is">Шилтемени бөлүшүү</string>
+    <string name="up">999+</string>
+</resources>

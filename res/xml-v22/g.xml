@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:icon="@drawable/af" android:enabled="true" android:shortcutId="scan" android:shortcutShortLabel="@string/sb" android:shortcutLongLabel="@string/sb" android:shortcutDisabledMessage="@string/sb">
+        <intent android:targetPackage="com.noobjsk.browse" android:action="mark.via.SCAN" android:targetClass="mark.via.Trampoline" />
+    </shortcut>
+    <shortcut android:icon="@drawable/ag" android:enabled="true" android:shortcutId="search" android:shortcutShortLabel="@string/sr" android:shortcutLongLabel="@string/sr" android:shortcutDisabledMessage="@string/sr">
+        <intent android:targetPackage="com.noobjsk.browse" android:action="mark.via.SEARCH" android:targetClass="mark.via.Trampoline" />
+    </shortcut>
+    <shortcut android:icon="@drawable/ae" android:enabled="true" android:shortcutId="history" android:shortcutShortLabel="@string/a7" android:shortcutLongLabel="@string/a7" android:shortcutDisabledMessage="@string/a7">
+        <intent android:targetPackage="com.noobjsk.browse" android:action="mark.via.HISTORY" android:targetClass="mark.via.Trampoline" />
+    </shortcut>
+    <shortcut android:icon="@drawable/ad" android:enabled="true" android:shortcutId="bookmark" android:shortcutShortLabel="@string/j" android:shortcutLongLabel="@string/j" android:shortcutDisabledMessage="@string/j">
+        <intent android:targetPackage="com.noobjsk.browse" android:action="mark.via.BOOKMARK" android:targetClass="mark.via.Trampoline" />
+    </shortcut>
+</shortcuts>

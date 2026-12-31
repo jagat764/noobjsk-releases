@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="e9">%1$s har problemer med Google Play-tjenester. Prøv på nytt.</string>
+    <string name="el">Linken er kopiert til utklippstavlen</string>
+    <string name="iq">Kopiér linken</string>
+    <string name="ir">Åpne i nettleseren</string>
+    <string name="is">Del link</string>
+    <string name="up">999+</string>
+</resources>

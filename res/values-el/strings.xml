@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="e9">Η εφαρμογή %1$s αντιμετωπίζει κάποιο πρόβλημα με τις υπηρεσίες Google Play. Προσπαθήστε ξανά.</string>
+    <string name="el">Ο σύνδεσμος αντιγράφηκε στο πρόχειρο</string>
+    <string name="iq">Αντιγραφή συνδέσμου</string>
+    <string name="ir">Άνοιγμα σε πρόγραμμα περιήγησης</string>
+    <string name="is">Κοινοποίηση συνδέσμου</string>
+    <string name="up">999+</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="e9">"L'application %1$s éprouve un problème avec les services Google Play. Veuillez réessayer."</string>
+    <string name="el">Lien copié dans le presse-papiers</string>
+    <string name="iq">Copier le lien</string>
+    <string name="ir">Ouvrir dans le navigateur</string>
+    <string name="is">Partager le lien</string>
+    <string name="up">999+</string>
+</resources>

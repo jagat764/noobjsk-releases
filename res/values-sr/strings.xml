@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="e9">%1$s има проблема са Google Play услугама. Пробајте поново.</string>
+    <string name="el">Линк је копиран у привремену меморију</string>
+    <string name="iq">Копирај линк</string>
+    <string name="ir">Отвори у прегледачу</string>
+    <string name="is">Дели линк</string>
+    <string name="up">999+</string>
+</resources>
