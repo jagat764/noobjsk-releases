@@ -1210,7 +1210,7 @@
 
     const/16 p2, 0x40
 
-    if-gt p1, p2, :goto_done
+    if-le p1, p2, :goto_done
 
     invoke-virtual {v1}, Ljava/util/LinkedHashMap;->keySet()Ljava/util/Set;
 
@@ -1954,7 +1954,7 @@
 
     move-result-object v3
 
-    const-string v4, ") AND UPPER(method)=UPPER(?) ORDER BY id DESC LIMIT 1"
+    const-string v4, ") AND UPPER(method)=UPPER(?) AND req_body_state!=1 ORDER BY id DESC LIMIT 1"
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

@@ -246,6 +246,37 @@
     }
   }
 
+  var FORM_BND = '----NoobCapFormBoundary7MA4YWxkTrZu0gW';
+  function serMultipart(fd) {
+    var out = '';
+    fd.forEach(function (v, k) {
+      out += '--' + FORM_BND + '\r\n';
+      if (typeof v === 'string') {
+        out += 'Content-Disposition: form-data; name="' + k + '"\r\n\r\n' + v + '\r\n';
+      } else {
+        out += 'Content-Disposition: form-data; name="' + k + '"; filename="'
+          + (v && v.name ? v.name : 'blob') + '"\r\n';
+        out += 'Content-Type: ' + (v && v.type ? v.type : 'application/octet-stream') + '\r\n\r\n';
+        out += '<file size=' + (v && v.size ? v.size : 0) + '>\r\n';
+      }
+    });
+    out += '--' + FORM_BND + '--\r\n';
+    return out;
+  }
+  function serForm(f) {
+    try {
+      var fd = new FormData(f);
+      var encType = String(f.enctype || '').toLowerCase();
+      if (encType.indexOf('multipart') >= 0) return [cut(serMultipart(fd)), 'multipart'];
+      var parts = [];
+      fd.forEach(function (v, k) {
+        parts.push(encodeURIComponent(k) + '='
+          + encodeURIComponent(typeof v === 'string' ? v : '<file>'));
+      });
+      return [cut(parts.join('&')), 'form'];
+    } catch (e) { return ['', 'error']; }
+  }
+
   /* Serialise a request body into [text, encoding]. */
   function serBody(b) {
     try {
@@ -255,17 +286,7 @@
         return [cut(b.toString()), 'form'];
       }
       if (typeof FormData !== 'undefined' && b instanceof FormData) {
-        var parts = [];
-        b.forEach(function (v, k) {
-          if (typeof v === 'string') {
-            parts.push(k + '=' + v);
-          } else {
-            parts.push(k + '=<file name=' + (v && v.name ? v.name : 'blob')
-              + ' type=' + (v && v.type ? v.type : '')
-              + ' size=' + (v && v.size ? v.size : 0) + '>');
-          }
-        });
-        return [cut(parts.join('&')), 'form'];
+        return [cut(serMultipart(b)), 'multipart'];
       }
       if (typeof Blob !== 'undefined' && b instanceof Blob) {
         return ['<blob type=' + (b.type || '') + ' size=' + b.size + '>', 'blob-meta'];
@@ -523,15 +544,9 @@
           var f = this;
           var act = abs(f.action || location.href);
           var m = String(f.method || 'GET').toUpperCase();
-          var parts = [];
-          try {
-            var fd = new FormData(f);
-            fd.forEach(function (v, k) {
-              parts.push(k + '=' + (typeof v === 'string' ? v : '<file>'));
-            });
-          } catch (e) {}
+          var r = serForm(f);
           this.__njcapAt = (new Date()).getTime();
-          sendReq(m, String(act), cut(parts.join('&')), 'form');
+          sendReq(m, String(act), r[0], r[1]);
         } catch (e) {}
         return ofs.apply(this, arguments);
       };
@@ -562,14 +577,8 @@
           f.__njcapAt = now;
           var act = abs(f.action || location.href);
           var m = String(f.method || 'GET').toUpperCase();
-          var parts = [];
-          try {
-            var fd = new FormData(f);
-            fd.forEach(function (v, k) {
-              parts.push(k + '=' + (typeof v === 'string' ? v : '<file>'));
-            });
-          } catch (e) {}
-          sendReq(m, String(act), cut(parts.join('&')), 'form');
+          var r = serForm(f);
+          sendReq(m, String(act), r[0], r[1]);
         } catch (e) {}
       }, true);
       mark('form', true);

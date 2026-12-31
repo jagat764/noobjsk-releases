@@ -69,6 +69,10 @@ installed app, uninstall the old app first before installing this build
 - DOM snapshots are retried after load and also sent on `pageshow`,
   `readystatechange`, and `beforeunload` for http/https documents (up to
   1 MiB), so main-frame HTML is captured more reliably across redirects.
+- Parked XHR/fetch/form request bodies are retained correctly (pending-map
+  pruning condition fixed), bodies are not attached to an already-captured
+  row for repeated requests, and multipart form bodies are serialized as
+  multipart instead of URL-encoded text.
 - Assembler fixes applied: `filled-new-array/range` and `invoke-direct/range`
   are used where more than 5 registers are required.
 
