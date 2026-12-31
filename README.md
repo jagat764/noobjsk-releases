@@ -76,9 +76,6 @@ installed app, uninstall the old app first before installing this build
 - Display labels clarified: bodiless GET/HEAD requests show `[no request body]`,
   DOM-snapshot responses show `(DOM snapshot)`, and HEAD/204/304 responses
   show `[empty body]` instead of "not captured".
-- DOM snapshots attach to the most recent matching document entry that has no
-  response body yet (including trailing-slash URL variants), so a form
-  submission's response page is recorded on the POST entry.
 - Assembler fixes applied: `filled-new-array/range` and `invoke-direct/range`
   are used where more than 5 registers are required.
 
