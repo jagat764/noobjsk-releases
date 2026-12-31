@@ -72,7 +72,7 @@
 
     const-string v6, "Origin"
 
-    filled-new-array {v0, v1, v2, v3, v4, v5, v6}, [Ljava/lang/String;
+    filled-new-array/range {v0 .. v6}, [Ljava/lang/String;
 
     move-result-object v0
 

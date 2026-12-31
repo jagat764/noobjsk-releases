@@ -61,7 +61,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_1
+    if-eqz v2, :cond_1
 
     :cond_0
     const/4 v1, 0x1

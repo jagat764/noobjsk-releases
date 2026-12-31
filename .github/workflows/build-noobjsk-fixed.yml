@@ -66,7 +66,17 @@ jobs:
           java -jar apktool.jar if "$ANDROID_HOME/platforms/android-36/android.jar" --force || true
 
       - name: Rebuild APK with apktool
-        run: java -jar apktool.jar b build -o unsigned.apk
+        run: |
+          set -o pipefail
+          java -jar apktool.jar b build -o unsigned.apk 2>&1 | tee apktool-build.log
+
+      - name: Upload apktool build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apktool-build-log
+          path: apktool-build.log
+          if-no-files-found: ignore
 
       - name: Zipalign
         run: |

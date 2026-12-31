@@ -1251,7 +1251,7 @@
 .end method
 
 .method public final T(Landroid/webkit/GeolocationPermissions$Callback;Ljava/lang/String;Ljava/lang/String;Z)V
-    .locals 6
+    .locals 8
 
     :try_start_0
     iget-object v0, p0, Le8/y0;->c:Le8/z0;
@@ -1276,7 +1276,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_1
+    if-eqz v1, :cond_1
 
     :cond_0
     invoke-interface {p1, p2, v2, p4}, Landroid/webkit/GeolocationPermissions$Callback;->invoke(Ljava/lang/String;ZZ)V
@@ -1288,17 +1288,27 @@
 
     const-string v1, "android.permission.ACCESS_FINE_LOCATION"
 
-    const-string v3, "android.permission.ACCESS_COARSE_LOCATION"
+    const-string v2, "android.permission.ACCESS_COARSE_LOCATION"
 
-    filled-new-array {v1, v3}, [Ljava/lang/String;
+    filled-new-array {v1, v2}, [Ljava/lang/String;
 
     move-result-object v1
 
-    new-instance v3, Le8/y1;
+    new-instance v2, Le8/y1;
 
-    invoke-direct {v3, p0, p1, p2, p4, p3}, Le8/y1;-><init>(Le8/y0;Landroid/webkit/GeolocationPermissions$Callback;Ljava/lang/String;ZLjava/lang/String;)V
+    move-object v3, p0
 
-    invoke-interface {v0, v1, v3}, Le8/z0;->c([Ljava/lang/String;Le8/z0$a;)V
+    move-object v4, p1
+
+    move-object v5, p2
+
+    move v6, p4
+
+    move-object v7, p3
+
+    invoke-direct/range {v2 .. v7}, Le8/y1;-><init>(Le8/y0;Landroid/webkit/GeolocationPermissions$Callback;Ljava/lang/String;ZLjava/lang/String;)V
+
+    invoke-interface {v0, v1, v2}, Le8/z0;->c([Ljava/lang/String;Le8/z0$a;)V
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
