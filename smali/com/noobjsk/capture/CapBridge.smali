@@ -203,7 +203,7 @@
 
     .line 113
     :cond_1
-    const/high16 v1, 0x40000
+    const/high16 v1, 0x100000
 
     invoke-static {p2, v1}, Lcom/noobjsk/capture/CapBridge;->clip(Ljava/lang/String;I)Ljava/lang/String;
 

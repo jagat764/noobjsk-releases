@@ -700,28 +700,42 @@
   }
 
   /* ------------------------------------------------ post-render DOM snap --- */
-  function snap() {
+  var lastSnapKey = '';
+  function snap(force) {
     try {
       if (document.readyState === 'loading') return;
       var h = document.documentElement ? document.documentElement.outerHTML : '';
       if (h && h.length > 0) {
+        var href = location.href;
+        var key = href + '|' + h.length + '|' + h.substring(0, 64) + '|' + h.substring(h.length - 64);
+        if (!force && key === lastSnapKey) return;
+        lastSnapKey = key;
         var b = B();
         if (b && b.doc) {
           diagHit('doc');
-          b.doc(location.href, cut(h));
+          b.doc(href, h.length > 1048576 ? h.substring(0, 1048576) : h);
         } else {
           diagErr('doc', b ? 'bridge has no doc() method' : 'bridge object absent');
         }
       }
     } catch (e) {}
   }
+  function snapLater(ms) {
+    try { setTimeout(function () { snap(false); }, ms); } catch (e) {}
+  }
 
   try {
     if (document.readyState === 'complete' || document.readyState === 'interactive') {
-      setTimeout(snap, 400);
+      snapLater(400);
+      snapLater(1500);
     } else {
-      window.addEventListener('load', function () { setTimeout(snap, 400); });
+      window.addEventListener('load', function () { snapLater(400); snapLater(1500); });
     }
+    document.addEventListener('readystatechange', function () {
+      if (document.readyState === 'complete' || document.readyState === 'interactive') snapLater(800);
+    });
+    window.addEventListener('pageshow', function () { snapLater(800); });
+    window.addEventListener('beforeunload', function () { snap(true); });
   } catch (e) {}
 
   /* Publish the install table + diagnostics for the self-test, then report. */
