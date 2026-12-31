@@ -1870,6 +1870,25 @@
 
     invoke-virtual {p0, v1, v2}, Landroid/webkit/WebView;->addJavascriptInterface(Ljava/lang/Object;Ljava/lang/String;)V
 
+    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v2, 0x1a
+
+    if-lt v1, v2, :cond_no_docstart
+
+    invoke-virtual {p0}, Landroid/webkit/WebView;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lcom/noobjsk/capture/CapHook;->script(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {p0, v1, v2}, Landroid/webkit/WebView;->addDocumentStartJavaScript(Ljava/lang/String;Ljava/util/Set;)V
+
+    :cond_no_docstart
     .line 452
     sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 

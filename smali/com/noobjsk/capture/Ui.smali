@@ -1772,8 +1772,34 @@
     if-ne v0, v2, :cond_5
 
     .line 228
+    const-string v0, "GET"
+
+    iget-object v2, p0, Lcom/noobjsk/capture/CapStore$Entry;->method:Ljava/lang/String;
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_req_nobody
+
+    const-string v0, "HEAD"
+
+    iget-object v2, p0, Lcom/noobjsk/capture/CapStore$Entry;->method:Ljava/lang/String;
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_req_nobody
+
     const-string p0, "\n[request body not available at the WebView API level]"
 
+    goto :goto_req_append
+
+    :cond_req_nobody
+    const-string p0, "\n[no request body]"
+
+    :goto_req_append
     invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     goto :goto_2
@@ -1854,7 +1880,18 @@
 
     if-nez v2, :cond_1
 
+    iget v2, p0, Lcom/noobjsk/capture/CapStore$Entry;->respSrc:I
+
+    const/4 v3, 0x3
+
+    if-eq v2, v3, :cond_status_dom
+
     const-string v2, "(not captured)"
+
+    goto :goto_0
+
+    :cond_status_dom
+    const-string v2, "(DOM snapshot)"
 
     goto :goto_0
 
@@ -1952,8 +1989,39 @@
 
     .line 251
     :cond_4
+    iget v1, p0, Lcom/noobjsk/capture/CapStore$Entry;->status:I
+
+    if-eqz v1, :cond_resp_notcap
+
+    iget-object v1, p0, Lcom/noobjsk/capture/CapStore$Entry;->method:Ljava/lang/String;
+
+    const-string v3, "HEAD"
+
+    invoke-virtual {v3, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_resp_empty
+
+    iget v1, p0, Lcom/noobjsk/capture/CapStore$Entry;->status:I
+
+    const/16 v3, 0xcc
+
+    if-eq v1, v3, :cond_resp_empty
+
+    const/16 v3, 0x130
+
+    if-eq v1, v3, :cond_resp_empty
+
+    :cond_resp_notcap
     const-string v1, "[no body captured]"
 
+    goto :goto_resp_lbl
+
+    :cond_resp_empty
+    const-string v1, "[empty body]"
+
+    :goto_resp_lbl
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     .line 253

@@ -66,6 +66,19 @@ installed app, uninstall the old app first before installing this build
 - `assets/njcap.js` updated to bridge v12: captures normal form submissions,
   fixes `TypedArray`/`DataView` slicing, avoids buffering large/binary fetch
   bodies, and flushes WebSocket frames live (including binary frames).
+- DOM snapshots are retried after load and also sent on `pageshow`,
+  `readystatechange`, and `beforeunload` for http/https documents (up to
+  1 MiB), so main-frame HTML is captured more reliably across redirects.
+- Parked XHR/fetch/form request bodies are retained correctly (pending-map
+  pruning condition fixed), bodies are not attached to an already-captured
+  row for repeated requests, and multipart form bodies are serialized as
+  multipart instead of URL-encoded text.
+- Display labels clarified: bodiless GET/HEAD requests show `[no request body]`,
+  DOM-snapshot responses show `(DOM snapshot)`, and HEAD/204/304 responses
+  show `[empty body]` instead of "not captured".
+- The capture script is also registered with `addDocumentStartJavaScript`
+  (API 26+) so its XHR/fetch/form wrappers are installed before page scripts
+  run, instead of only being injected after page load.
 - Assembler fixes applied: `filled-new-array/range` and `invoke-direct/range`
   are used where more than 5 registers are required.
 
