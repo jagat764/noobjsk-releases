@@ -73,6 +73,9 @@ installed app, uninstall the old app first before installing this build
   pruning condition fixed), bodies are not attached to an already-captured
   row for repeated requests, and multipart form bodies are serialized as
   multipart instead of URL-encoded text.
+- Display labels clarified: bodiless GET/HEAD requests show `[no request body]`,
+  DOM-snapshot responses show `(DOM snapshot)`, and HEAD/204/304 responses
+  show `[empty body]` instead of "not captured".
 - Assembler fixes applied: `filled-new-array/range` and `invoke-direct/range`
   are used where more than 5 registers are required.
 
