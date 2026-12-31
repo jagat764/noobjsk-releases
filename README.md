@@ -67,10 +67,8 @@ installed app, uninstall the old app first before installing this build
   fixes `TypedArray`/`DataView` slicing, avoids buffering large/binary fetch
   bodies, and flushes WebSocket frames live (including binary frames).
 - DOM snapshots are retried after load and also sent on `pageshow`,
-  `readystatechange`, and `beforeunload` (up to 1 MiB), so main-frame HTML is
-  captured more reliably across redirects. Bodiless GET/HEAD navigations no
-  longer report a missing request body, and DOM-snapshot responses are
-  labelled as `(DOM snapshot)` instead of `(not captured)`.
+  `readystatechange`, and `beforeunload` for http/https documents (up to
+  1 MiB), so main-frame HTML is captured more reliably across redirects.
 - Assembler fixes applied: `filled-new-array/range` and `invoke-direct/range`
   are used where more than 5 registers are required.
 

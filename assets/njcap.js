@@ -710,6 +710,7 @@
         var key = href + '|' + h.length + '|' + h.substring(0, 64) + '|' + h.substring(h.length - 64);
         if (!force && key === lastSnapKey) return;
         lastSnapKey = key;
+        if (href.indexOf('http://') !== 0 && href.indexOf('https://') !== 0) return;
         var b = B();
         if (b && b.doc) {
           diagHit('doc');
