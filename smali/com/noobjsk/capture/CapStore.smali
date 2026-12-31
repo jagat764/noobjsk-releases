@@ -1648,7 +1648,7 @@
 
     move-result-object v4
 
-    const-string v5, ") AND rtype=\'document\' ORDER BY id DESC LIMIT 1"
+    const-string v5, " OR url=?) AND rtype=\'document\' ORDER BY (resp_body IS NULL OR resp_body=\'\') DESC, id DESC LIMIT 1"
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1658,7 +1658,7 @@
 
     move-result-object v4
 
-    const/4 v5, 0x2
+    const/4 v5, 0x3
 
     new-array v5, v5, [Ljava/lang/String;
 
@@ -1672,6 +1672,58 @@
     const/4 v6, 0x1
 
     aput-object p1, v5, v6
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v7
+
+    const/4 v8, 0x1
+
+    if-le v7, v8, :cond_var_add
+
+    add-int/lit8 v8, v7, -0x1
+
+    invoke-virtual {p1, v8}, Ljava/lang/String;->charAt(I)C
+
+    move-result v8
+
+    const/16 v7, 0x2f
+
+    if-ne v8, v7, :cond_var_add
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v7
+
+    add-int/lit8 v7, v7, -0x1
+
+    const/4 v8, 0x0
+
+    invoke-virtual {p1, v8, v7}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v7
+
+    goto :goto_var_done
+
+    :cond_var_add
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v7, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    const/16 v8, 0x2f
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    :goto_var_done
+    const/4 v8, 0x2
+
+    aput-object v7, v5, v8
 
     .line 601
     invoke-virtual {v3, v4, v5}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
