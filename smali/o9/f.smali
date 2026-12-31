@@ -1,0 +1,108 @@
+.class public final Lo9/f;
+.super Ljava/lang/Object;
+.source "r8-map-id-72e9e9c5589f18e1ed13a69d3e7c73b2e3d9ffd57fb58e63d1f1ce592633c5db"
+
+# interfaces
+.implements Lj6/d;
+
+
+# instance fields
+.field public final a:Li7/a;
+
+
+# direct methods
+.method public constructor <init>(Li7/a;)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    iput-object p1, p0, Lo9/f;->a:Li7/a;
+
+    .line 5
+    .line 6
+    return-void
+.end method
+
+.method public static a(Li7/a;)Lo9/f;
+    .locals 1
+
+    .line 1
+    new-instance v0, Lo9/f;
+
+    .line 2
+    .line 3
+    invoke-direct {v0, p0}, Lo9/f;-><init>(Li7/a;)V
+
+    .line 4
+    .line 5
+    .line 6
+    return-object v0
+.end method
+
+.method public static c(Lo9/d;)Lo9/e;
+    .locals 1
+
+    .line 1
+    new-instance v0, Lo9/e;
+
+    .line 2
+    .line 3
+    invoke-direct {v0, p0}, Lo9/e;-><init>(Lo9/d;)V
+
+    .line 4
+    .line 5
+    .line 6
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public b()Lo9/e;
+    .locals 1
+
+    .line 1
+    iget-object v0, p0, Lo9/f;->a:Li7/a;
+
+    .line 2
+    .line 3
+    invoke-interface {v0}, Li7/a;->get()Ljava/lang/Object;
+
+    .line 4
+    .line 5
+    .line 6
+    move-result-object v0
+
+    .line 7
+    check-cast v0, Lo9/d;
+
+    .line 8
+    .line 9
+    invoke-static {v0}, Lo9/f;->c(Lo9/d;)Lo9/e;
+
+    .line 10
+    .line 11
+    .line 12
+    move-result-object v0
+
+    .line 13
+    return-object v0
+.end method
+
+.method public bridge synthetic get()Ljava/lang/Object;
+    .locals 1
+
+    .line 1
+    invoke-virtual {p0}, Lo9/f;->b()Lo9/e;
+
+    .line 2
+    .line 3
+    .line 4
+    move-result-object v0
+
+    .line 5
+    return-object v0
+.end method

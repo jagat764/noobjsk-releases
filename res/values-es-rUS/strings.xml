@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="e9">%1$s tiene problemas con los servicios de Google Play. Vuelve a intentarlo.</string>
+    <string name="el">Se copió el vínculo al portapapeles</string>
+    <string name="iq">Copiar vínculo</string>
+    <string name="ir">Abrir en el navegador</string>
+    <string name="is">Compartir vínculo</string>
+    <string name="up">999+</string>
+</resources>

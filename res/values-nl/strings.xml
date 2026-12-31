@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="e9">%1$s ondervindt problemen met Google Play-services. Probeer het opnieuw.</string>
+    <string name="el">Link naar klembord gekopieerd</string>
+    <string name="iq">Link kopiëren</string>
+    <string name="ir">Openen in browser</string>
+    <string name="is">Link delen</string>
+    <string name="up">999+</string>
+</resources>

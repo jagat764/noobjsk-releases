@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="e9">%1$s-ს Google Play Services-თან პრობლემა შეექმნა. გთხოვთ, ცადოთ ხელახლა.</string>
+    <string name="el">გაცვლის ბუფერში კოპირებული ბმული</string>
+    <string name="iq">ბმულის კოპირება</string>
+    <string name="ir">ბრაუზერში გახსნა</string>
+    <string name="is">ბმულის გაზიარება</string>
+    <string name="up">999+</string>
+</resources>

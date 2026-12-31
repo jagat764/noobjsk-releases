@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="e9">%1$s በGoogle Play አገልግሎቶች ላይ ችግሮች እያጋጠሙት ነው። እባክዎ እንደገና ይሞክሩ።</string>
+    <string name="el">አገናኝ ወደ ቅንጥብ ሰሌዳ ተቀድቷል</string>
+    <string name="iq">አገናኝ ቅዳ</string>
+    <string name="ir">በአሳሽ ውስጥ ክፈት</string>
+    <string name="is">አገናኝ አጋራ</string>
+    <string name="up">999+</string>
+</resources>

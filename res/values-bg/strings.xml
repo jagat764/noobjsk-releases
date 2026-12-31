@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="e9">%1$s има проблеми с услугите за Google Play. Моля, опитайте отново.</string>
+    <string name="el">Връзката е копирана в буферната памет</string>
+    <string name="iq">Копиране на връзката</string>
+    <string name="ir">Отваряне в браузър</string>
+    <string name="is">Споделяне на връзката</string>
+    <string name="up">999+</string>
+</resources>

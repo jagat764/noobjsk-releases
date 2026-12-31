@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="a">
+        <item quantity="other">%d فیلتر</item>
+        <item quantity="one">یک فیلتر</item>
+    </plurals>
+    <plurals name="b">
+        <item quantity="other">%d ساعت مانده</item>
+        <item quantity="one">۱ ساعت مانده</item>
+    </plurals>
+    <plurals name="c">
+        <item quantity="other">%d مورد</item>
+        <item quantity="one">1 مورد</item>
+    </plurals>
+    <plurals name="d">
+        <item quantity="other">%d دقیقه مانده</item>
+        <item quantity="one">1 دقیقه مانده</item>
+    </plurals>
+    <plurals name="e">
+        <item quantity="other">%d زبانه</item>
+        <item quantity="one">1 زبانه</item>
+    </plurals>
+    <plurals name="f">
+        <item quantity="other">%d ثانیه مانده</item>
+        <item quantity="one">1 ثانیه مانده</item>
+    </plurals>
+    <plurals name="g">
+        <item quantity="other">%d برگه بسته شد</item>
+        <item quantity="zero">۰ برگه بسته شد</item>
+        <item quantity="one">۱ برگه بسته شد</item>
+    </plurals>
+</resources>

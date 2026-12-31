@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="e9">%1$s is having trouble with Google Play services. Please try again.</string>
+    <string name="el">Link copied to clipboard</string>
+    <string name="iq">Copy link</string>
+    <string name="ir">Open in browser</string>
+    <string name="is">Share link</string>
+    <string name="up">999+</string>
+</resources>

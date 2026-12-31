@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="a">
+        <item quantity="other">%d ตัวกรอง</item>
+        <item quantity="zero">0 ตัวกรอง</item>
+        <item quantity="one">1 ตัวกรอง</item>
+    </plurals>
+    <plurals name="b">
+        <item quantity="other">เหลือ %d ชั่วโมง</item>
+        <item quantity="zero">เหลือ 0 ชั่วโมง</item>
+        <item quantity="one">เหลือ 1 ชั่วโมง</item>
+    </plurals>
+    <plurals name="c">
+        <item quantity="other">%d รายการ</item>
+        <item quantity="zero">0 รายการ</item>
+        <item quantity="one">1 รายการ</item>
+    </plurals>
+    <plurals name="d">
+        <item quantity="other">เหลือ %d นาที</item>
+        <item quantity="zero">เหลือ 0 นาที</item>
+        <item quantity="one">เหลือ 1 นาที</item>
+    </plurals>
+    <plurals name="e">
+        <item quantity="other">%d แท็บ</item>
+        <item quantity="zero">0 แท็บ</item>
+        <item quantity="one">1 แท็บ</item>
+    </plurals>
+    <plurals name="f">
+        <item quantity="other">เหลือ %d วินาที</item>
+        <item quantity="zero">เหลือ 0 วินาที</item>
+        <item quantity="one">เหลือ 1 วินาที</item>
+    </plurals>
+    <plurals name="g">
+        <item quantity="other">ปิด %d แท็บ</item>
+        <item quantity="zero">ปิด 0 แท็บ</item>
+        <item quantity="one">ปิด 1 แท็บ</item>
+    </plurals>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="e9">%1$s қолданбасында Google Play қызметіне байланысты белгісіз қате шықты. Әрекетті қайталаңыз.</string>
+    <string name="el">Сілтеме буферге көшірілді.</string>
+    <string name="iq">Сілтемені көшіру</string>
+    <string name="ir">Браузерден ашу</string>
+    <string name="is">Сілтемені бөлісу</string>
+    <string name="up">999+</string>
+</resources>

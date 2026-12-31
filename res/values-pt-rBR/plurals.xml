@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="a">
+        <item quantity="other">%d filtros</item>
+        <item quantity="zero">0 filtro</item>
+        <item quantity="one">1 filtro</item>
+    </plurals>
+    <plurals name="b">
+        <item quantity="other">%d horas restantes</item>
+        <item quantity="zero">0 hora restante</item>
+        <item quantity="one">1 hora restante</item>
+    </plurals>
+    <plurals name="c">
+        <item quantity="other">%d itens</item>
+        <item quantity="zero">0 item</item>
+        <item quantity="one">1 item</item>
+    </plurals>
+    <plurals name="d">
+        <item quantity="other">%d minutos restantes</item>
+        <item quantity="zero">0 minuto restante</item>
+        <item quantity="one">1 minuto restante</item>
+    </plurals>
+    <plurals name="e">
+        <item quantity="other">%d abas</item>
+        <item quantity="zero">Sem abas</item>
+        <item quantity="one">1 aba</item>
+    </plurals>
+    <plurals name="f">
+        <item quantity="other">%d segundos restantes</item>
+        <item quantity="zero">0 segundo restante</item>
+        <item quantity="one">1 segundo restante</item>
+    </plurals>
+    <plurals name="g">
+        <item quantity="other">%d abas fechadas</item>
+        <item quantity="zero">0 aba fechada</item>
+        <item quantity="one">1 aba fechada</item>
+    </plurals>
+</resources>

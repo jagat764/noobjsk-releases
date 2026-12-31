@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="e9">Det har uppstått ett fel mellan %1$s och Google Play-tjänsterna. Försök igen.</string>
+    <string name="el">Länk kopierad till Urklipp</string>
+    <string name="iq">Kopiera länk</string>
+    <string name="ir">Öppna i webbläsaren</string>
+    <string name="is">Dela länk</string>
+    <string name="up">999+</string>
+</resources>

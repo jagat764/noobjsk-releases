@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="a">
+        <item quantity="other">%d filters</item>
+        <item quantity="zero">0 filter</item>
+        <item quantity="one">1 filter</item>
+    </plurals>
+    <plurals name="b">
+        <item quantity="other">%d hours left</item>
+        <item quantity="zero">0 hour left</item>
+        <item quantity="one">1 hour left</item>
+    </plurals>
+    <plurals name="d">
+        <item quantity="other">%d mins left</item>
+        <item quantity="zero">0 min left</item>
+        <item quantity="one">1 min left</item>
+    </plurals>
+    <plurals name="e">
+        <item quantity="other">%d tabs</item>
+        <item quantity="zero">0 tab</item>
+        <item quantity="one">1 tab</item>
+    </plurals>
+    <plurals name="f">
+        <item quantity="other">%d secs left</item>
+        <item quantity="zero">0 sec left</item>
+        <item quantity="one">1 sec left</item>
+    </plurals>
+</resources>

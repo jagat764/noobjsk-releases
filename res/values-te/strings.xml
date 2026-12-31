@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="e9">%1$s Google Play సేవలతో సమస్య కలిగి ఉంది. దయచేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="el">క్లిప్‌బోర్డ్‌కు లింక్ కాపీ చేయబడింది</string>
+    <string name="iq">లింక్‌ను కాపీ చేయండి</string>
+    <string name="ir">బ్రౌజర్‌లో తెరువు</string>
+    <string name="is">లింక్‌ను షేర్ చేయి</string>
+    <string name="up">999+</string>
+</resources>

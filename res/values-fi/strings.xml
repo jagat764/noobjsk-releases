@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="e9">Sovelluksella %1$s on ongelmia Google Play Palveluiden kanssa. Yritä uudelleen.</string>
+    <string name="el">Linkki kopioitu leikepöydälle</string>
+    <string name="iq">Kopioi linkki</string>
+    <string name="ir">Avaa selaimessa</string>
+    <string name="is">Jaa linkki</string>
+    <string name="up">999+</string>
+</resources>
